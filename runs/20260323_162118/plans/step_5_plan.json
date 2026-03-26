@@ -1,0 +1,28 @@
+{
+  "step_goal": "验证报告内容是否符合预期格式和完整性，确保无伪造字段。",
+  "rationale": "当前任务是验证 write_note_artifact 生成的 h5ad_probe_summary.md 是否符合 h5ad_probe_skill 的 post_check 要求，确保报告中的 n_obs、n_vars 和 obs 字段与探测结果一致，且未包含伪造的 obsm、uns、raw 或 layers 内容。",
+  "tool_calls": [
+    {
+      "tool_name": "read_text_file",
+      "tool_input": {
+        "path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_162118/artifacts/step_4/h5ad_probe_summary.md",
+        "max_chars": 10000
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "h5ad_probe_summary.md 的内容预览"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0007"
+  ],
+  "confidence": 0.95,
+  "tool_name": "read_text_file",
+  "tool_input": {
+    "path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_162118/artifacts/step_4/h5ad_probe_summary.md",
+    "max_chars": 10000
+  }
+}

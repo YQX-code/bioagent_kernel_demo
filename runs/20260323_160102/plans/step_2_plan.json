@@ -1,0 +1,26 @@
+{
+  "step_goal": "使用 probe_h5ad 工具读取原始输入文件并生成结构化探查报告。",
+  "rationale": "当前任务 task_0002 要求通过 probe_h5ad 工具读取原始输入文件并生成结构化探查报告。路径验证已在前一步完成，因此可以直接调用 probe_h5ad 工具读取 scope_0001 所描述的文件。",
+  "tool_calls": [
+    {
+      "tool_name": "probe_h5ad",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "结构化探查报告（包含 n_obs、n_vars、obs、obsm、uns 等字段信息）"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0001"
+  ],
+  "confidence": 0.95,
+  "tool_name": "probe_h5ad",
+  "tool_input": {
+    "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+  }
+}

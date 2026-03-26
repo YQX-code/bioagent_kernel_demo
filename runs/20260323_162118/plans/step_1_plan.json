@@ -1,0 +1,26 @@
+{
+  "step_goal": "验证原始输入文件路径是否存在且为文件，确保后续探测步骤的可行性。",
+  "rationale": "根据 h5ad_probe_skill 的 workflow_overview，第一步是验证路径是否存在且为文件。这是后续使用 probe_h5ad 探测文件结构的前提条件。",
+  "tool_calls": [
+    {
+      "tool_name": "stat_path",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "stat_path_result.json"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0001"
+  ],
+  "confidence": 0.95,
+  "tool_name": "stat_path",
+  "tool_input": {
+    "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+  }
+}

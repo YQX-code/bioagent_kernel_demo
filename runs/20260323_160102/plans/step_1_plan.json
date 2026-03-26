@@ -1,0 +1,24 @@
+{
+  "step_goal": "验证原始输入文件路径是否存在且为文件，确保后续步骤可以安全执行。",
+  "rationale": "根据 goal spec 的约束，不能在未验证路径存在性的情况下直接读取文件。因此，第一步应使用 stat_path 工具验证 scope_0001 所描述的路径是否真实存在且为文件。",
+  "tool_calls": [
+    {
+      "tool_name": "stat_path",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    }
+  ],
+  "selected_skill_ids": [],
+  "expected_outputs": [
+    "路径存在性验证结果（是否为文件）"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0001"
+  ],
+  "confidence": 0.95,
+  "tool_name": "stat_path",
+  "tool_input": {
+    "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+  }
+}

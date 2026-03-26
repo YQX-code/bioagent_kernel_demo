@@ -1,0 +1,62 @@
+{
+  "step_goal": "使用 probe_h5ad 工具读取原始输入文件并生成结构化探针报告。",
+  "rationale": "当前任务要求验证原始输入文件的结构，而 h5ad_probe_skill 提供了结构验证和生成探针报告的标准流程。scrna_qc_skill 不适用于当前阶段，因为其适用于结构验证后的质量控制。因此，选择 h5ad_probe_skill 来执行当前任务。",
+  "tool_calls": [
+    {
+      "tool_name": "stat_path",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    },
+    {
+      "tool_name": "probe_h5ad",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    },
+    {
+      "tool_name": "write_note_artifact",
+      "tool_input": {
+        "title": "H5AD Probe Summary",
+        "content": "Structural probe report for HumanPBMC_raw_aligned.h5ad including matrix dimensions, obs fields, obsm entries, and uns metadata.",
+        "filename": "h5ad_probe_summary.md"
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "h5ad_probe.json",
+    "h5ad_probe_summary.md"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0001"
+  ],
+  "confidence": 0.95,
+  "tool_name": "stat_path -> probe_h5ad -> write_note_artifact",
+  "tool_input": {
+    "tool_calls": [
+      {
+        "tool_name": "stat_path",
+        "tool_input": {
+          "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+        }
+      },
+      {
+        "tool_name": "probe_h5ad",
+        "tool_input": {
+          "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+        }
+      },
+      {
+        "tool_name": "write_note_artifact",
+        "tool_input": {
+          "title": "H5AD Probe Summary",
+          "content": "Structural probe report for HumanPBMC_raw_aligned.h5ad including matrix dimensions, obs fields, obsm entries, and uns metadata.",
+          "filename": "h5ad_probe_summary.md"
+        }
+      }
+    ]
+  }
+}

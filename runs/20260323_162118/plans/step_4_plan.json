@@ -1,0 +1,30 @@
+{
+  "step_goal": "使用 write_note_artifact 生成结构摘要的 markdown 报告，汇总 n_obs、n_vars 和 obs 字段信息，供用户参考。",
+  "rationale": "当前任务是基于 read_text_file 成功解析的 probe_h5ad 输出结果，从中提取的 n_obs、n_vars 和 obs 字段信息已经准备就绪，下一步应使用 write_note_artifact 生成结构化摘要报告，以完成 h5ad_probe_skill 的 workflow_overview 和 expected_outputs。",
+  "tool_calls": [
+    {
+      "tool_name": "write_note_artifact",
+      "tool_input": {
+        "title": "H5AD File Structure Summary",
+        "content": "# H5AD File Structure Summary\n\n## File Information\n- **Input Path**: `/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad`\n- **Number of Observations (n_obs)**: 15,476\n- **Number of Variables (n_vars)**: 19,264\n- **Data Type (X dtype)**: float64\n- **Raw Data Exists**: False\n\n## Observation Fields (obs)\n\n### 1. `batch`\n- **Data Type**: category\n- **Unique Values**: 2\n- **Example Values**: `Batch1_3'`, `Batch2_5'`\n\n### 2. `celltype`\n- **Data Type**: category\n- **Unique Values**: 9\n- **Example Values**: `B cell`, `CD4 T cell`, `Monocyte_CD14`, `CD8 T cell`, `Monocyte_FCGR3A`\n\n### 3. `n_counts`\n- **Data Type**: float32\n- **Unique Values**: 6,367\n- **Example Values**: `2394.0`, `4520.0`, `2788.0`, `4665.0`, `4440.0`\n\n## Additional Information\n- **obsm Keys**: None\n- **uns Keys**: None\n- **layers Keys**: None",
+        "filename": "h5ad_probe_summary.md"
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "h5ad_probe_summary.md"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0004"
+  ],
+  "confidence": 0.95,
+  "tool_name": "write_note_artifact",
+  "tool_input": {
+    "title": "H5AD File Structure Summary",
+    "content": "# H5AD File Structure Summary\n\n## File Information\n- **Input Path**: `/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad`\n- **Number of Observations (n_obs)**: 15,476\n- **Number of Variables (n_vars)**: 19,264\n- **Data Type (X dtype)**: float64\n- **Raw Data Exists**: False\n\n## Observation Fields (obs)\n\n### 1. `batch`\n- **Data Type**: category\n- **Unique Values**: 2\n- **Example Values**: `Batch1_3'`, `Batch2_5'`\n\n### 2. `celltype`\n- **Data Type**: category\n- **Unique Values**: 9\n- **Example Values**: `B cell`, `CD4 T cell`, `Monocyte_CD14`, `CD8 T cell`, `Monocyte_FCGR3A`\n\n### 3. `n_counts`\n- **Data Type**: float32\n- **Unique Values**: 6,367\n- **Example Values**: `2394.0`, `4520.0`, `2788.0`, `4665.0`, `4440.0`\n\n## Additional Information\n- **obsm Keys**: None\n- **uns Keys**: None\n- **layers Keys**: None",
+    "filename": "h5ad_probe_summary.md"
+  }
+}

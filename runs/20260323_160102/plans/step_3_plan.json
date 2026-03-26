@@ -1,0 +1,28 @@
+{
+  "step_goal": "解析 probe_h5ad 输出，提取 n_obs、n_vars、obs、obsm、uns 等关键字段信息。",
+  "rationale": "当前任务 task_0003 要求解析 probe_h5ad 的输出结果，并提取核心字段信息。由于 probe_h5ad 已成功执行并生成 scope_0004（h5ad_probe.json），下一步应从该文件中提取结构化字段以供后续写入总结。",
+  "tool_calls": [
+    {
+      "tool_name": "read_text_file",
+      "tool_input": {
+        "path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_160102/artifacts/step_2/h5ad_probe.json",
+        "max_chars": 100000
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "读取并解析 h5ad_probe.json 文件内容，提取 n_obs、n_vars、obs、obsm、uns 等关键字段信息"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0004"
+  ],
+  "confidence": 0.95,
+  "tool_name": "read_text_file",
+  "tool_input": {
+    "path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_160102/artifacts/step_2/h5ad_probe.json",
+    "max_chars": 100000
+  }
+}

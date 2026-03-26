@@ -1,0 +1,51 @@
+{
+  "framing": "用户希望对提供的数据进行分析，但未明确具体目标。当前上下文包含两个文件路径，分别指向原始输入文件和参考上下文文件，但缺乏背景信息。需要进一步澄清任务方向并探索数据内容。",
+  "candidates": [
+    {
+      "question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容是什么？",
+      "rationale": "了解输入文件的结构和内容是任何数据分析的第一步，尤其是对于 .h5ad 文件这种可能包含复杂矩阵和元数据的格式。",
+      "executable_now": true,
+      "required_capabilities": [
+        "probe_h5ad"
+      ],
+      "missing_capabilities": [],
+      "priority": "high"
+    },
+    {
+      "question": "参考上下文文件 context_reference 的内容是否与原始输入文件相关联？",
+      "rationale": "参考文件可能包含有助于分析的上下文信息，例如注释、标签或外部参考数据，需要确认其用途和关联性。",
+      "executable_now": true,
+      "required_capabilities": [
+        "read_text_file"
+      ],
+      "missing_capabilities": [],
+      "priority": "medium"
+    },
+    {
+      "question": "基于 HumanPBMC_raw_aligned.h5ad 数据，能否识别出主要的细胞类型或生物学模式？",
+      "rationale": "这是一个更具研究价值的问题，旨在从数据中提取生物学意义，但需要先了解数据内容和背景信息。",
+      "executable_now": false,
+      "required_capabilities": [
+        "probe_h5ad",
+        "run_python_snippet"
+      ],
+      "missing_capabilities": [
+        "生物学背景知识"
+      ],
+      "priority": "high"
+    },
+    {
+      "question": "当前环境是否具备完成复杂单细胞数据分析的能力？",
+      "rationale": "在尝试深入分析之前，评估工具链和环境能力是必要的，以避免后续执行中的瓶颈。",
+      "executable_now": true,
+      "required_capabilities": [
+        "run_python_snippet"
+      ],
+      "missing_capabilities": [],
+      "priority": "low"
+    }
+  ],
+  "recommended_question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容是什么？",
+  "recommended_reason": "这是当前最可执行且优先级最高的问题，能够为后续分析提供基础信息，同时不依赖额外背景知识或能力。",
+  "confidence": 0.9
+}

@@ -1,0 +1,28 @@
+{
+  "step_goal": "解析 probe_h5ad 输出，提取 n_obs、n_vars 和关键 obs 字段信息，准备生成结构化摘要。",
+  "rationale": "当前任务是基于 probe_h5ad 成功生成的探测报告，从中提取核心结构信息（如 n_obs、n_vars 和 obs 字段），为后续使用 write_note_artifact 生成结构化摘要提供数据基础。",
+  "tool_calls": [
+    {
+      "tool_name": "read_text_file",
+      "tool_input": {
+        "path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_162118/artifacts/step_2/h5ad_probe.json",
+        "max_chars": 50000
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "h5ad_probe.json content preview"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0004"
+  ],
+  "confidence": 0.95,
+  "tool_name": "read_text_file",
+  "tool_input": {
+    "path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_162118/artifacts/step_2/h5ad_probe.json",
+    "max_chars": 50000
+  }
+}

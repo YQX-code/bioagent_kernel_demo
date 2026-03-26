@@ -1,0 +1,11 @@
+{
+  "core_goal": "使用 h5ad_probe_skill 技能分析原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容，生成结构化摘要以作为后续分析的基础。",
+  "success_definition": "成功生成原始输入文件的结构化探查报告，包括 n_obs、n_vars、obs、obsm、uns 等关键字段的描述，并输出可读性总结文件。",
+  "constraints": [
+    "必须使用 h5ad_probe_skill 中定义的工具和流程。",
+    "不能假设原始文件包含特定字段或结构。",
+    "不能在未验证路径存在性的情况下直接读取文件。",
+    "输出的总结必须基于实际探查结果，不得虚构内容。"
+  ],
+  "confidence": 0.9
+}

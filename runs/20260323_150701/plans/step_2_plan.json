@@ -1,0 +1,23 @@
+{
+  "step_goal": "调用 probe_h5ad 工具读取 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 文件并生成探查报告。",
+  "rationale": "当前任务需要生成目标文件的详细探查报告，这是 roadmap 的第二步，也是完成核心目标的关键环节。使用 probe_h5ad 工具可以直接满足这一需求。",
+  "tool_calls": [
+    {
+      "tool_name": "probe_h5ad",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    }
+  ],
+  "expected_outputs": [
+    "一份详细的 .h5ad 文件探查报告，包括矩阵、位置信息、观测数据（obs）、观测矩阵（obsm）和非结构化数据（uns）的描述。"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0001"
+  ],
+  "confidence": 0.95,
+  "tool_name": "probe_h5ad",
+  "tool_input": {
+    "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+  }
+}

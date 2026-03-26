@@ -1,0 +1,23 @@
+{
+  "step_goal": "验证 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 文件的存在性和类型。",
+  "rationale": "在 roadmap 的第一步中，需要确认目标文件存在且为文件类型，以确保后续分析步骤可以顺利进行。",
+  "tool_calls": [
+    {
+      "tool_name": "stat_path",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    }
+  ],
+  "expected_outputs": [
+    "stat_path_result"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0001"
+  ],
+  "confidence": 0.95,
+  "tool_name": "stat_path",
+  "tool_input": {
+    "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+  }
+}

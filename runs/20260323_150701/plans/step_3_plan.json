@@ -1,0 +1,49 @@
+{
+  "step_goal": "将生成的探查报告整理成清晰的结构化输出，便于后续任务使用。",
+  "rationale": "当前任务需要将 probe_h5ad 工具生成的探查报告整理为结构化输出，这是 roadmap 的最后一步，也是完成核心目标的关键环节。优先使用已有的 scope item（scope_0004 和 scope_0005）作为输入。",
+  "tool_calls": [
+    {
+      "tool_name": "read_text_file",
+      "tool_input": {
+        "path": "/home/yangqx/LLM/bioagent_kernel_v0.2/runs/20260323_150701/artifacts/step_2/h5ad_probe_summary.md",
+        "max_chars": 10000
+      }
+    },
+    {
+      "tool_name": "write_note_artifact",
+      "tool_input": {
+        "title": "Structured Summary of HumanPBMC_raw_aligned.h5ad",
+        "content": "基于 probe_h5ad 工具生成的探查报告，整理如下：\n\n{{read_text_file.output}}",
+        "filename": "structured_summary.md"
+      }
+    }
+  ],
+  "expected_outputs": [
+    "一份清晰的结构化总结文件，包含 .h5ad 文件的关键信息，便于后续任务使用。"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0004",
+    "scope_0005"
+  ],
+  "confidence": 0.95,
+  "tool_name": "read_text_file -> write_note_artifact",
+  "tool_input": {
+    "tool_calls": [
+      {
+        "tool_name": "read_text_file",
+        "tool_input": {
+          "path": "/home/yangqx/LLM/bioagent_kernel_v0.2/runs/20260323_150701/artifacts/step_2/h5ad_probe_summary.md",
+          "max_chars": 10000
+        }
+      },
+      {
+        "tool_name": "write_note_artifact",
+        "tool_input": {
+          "title": "Structured Summary of HumanPBMC_raw_aligned.h5ad",
+          "content": "基于 probe_h5ad 工具生成的探查报告，整理如下：\n\n{{read_text_file.output}}",
+          "filename": "structured_summary.md"
+        }
+      }
+    ]
+  }
+}

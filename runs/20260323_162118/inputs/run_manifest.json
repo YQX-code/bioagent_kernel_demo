@@ -1,0 +1,8 @@
+{
+  "run_id": "20260323_162118",
+  "goal": "我现在有一个数据，请帮完成分析",
+  "input_path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad",
+  "context_path": "/home/yangqx/LLM/qianwen_research_v0.1/context-path",
+  "hard_step_cap": 10,
+  "initial_step_budget": 3
+}

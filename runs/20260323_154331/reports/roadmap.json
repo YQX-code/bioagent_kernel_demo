@@ -1,0 +1,22 @@
+{
+  "core_question": "验证原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构并生成初步的数据摘要。",
+  "complexity": "simple",
+  "estimated_total_steps": 3,
+  "minimum_viable_steps": 2,
+  "planned_steps": [
+    "使用 stat_path 验证路径 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 是否存在且为文件。",
+    "调用 probe_h5ad 工具读取 .h5ad 文件，提取其基本结构信息（n_obs、n_vars 和关键 obs 字段）。",
+    "基于 probe_h5ad 输出，生成 h5ad_probe.json 和 h5ad_probe_summary.md 文件，并确保内容符合 h5ad_probe_skill 的预期格式。"
+  ],
+  "stop_conditions": [
+    "stat_path 检查失败，路径无效或不是文件。",
+    "probe_h5ad 执行失败，无法读取 .h5ad 文件。",
+    "输出文件未生成或不符合预期格式。"
+  ],
+  "fallback_options": [
+    "如果路径无效，提示用户提供正确的文件路径。",
+    "如果 probe_h5ad 失败，检查文件是否损坏或格式不正确。",
+    "如果输出文件不符合预期，重新执行生成步骤并记录错误日志。"
+  ],
+  "confidence": 0.9
+}

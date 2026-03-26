@@ -1,0 +1,14 @@
+{
+  "overall_progress": 1.0,
+  "goal_sufficiently_answered": true,
+  "should_continue": false,
+  "should_stop": true,
+  "should_extend_budget": false,
+  "recommended_total_steps": 3,
+  "next_priority": "",
+  "summary": "当前 run 已完成所有计划步骤，成功生成了 HumanPBMC_raw_aligned.h5ad 文件的详细分析报告，并存储为 Markdown 文档 artifact。整体目标已达成。",
+  "run_should_pause": false,
+  "pause_reason": "",
+  "needs_followup_run": false,
+  "confidence": 0.98
+}

@@ -1,0 +1,14 @@
+{
+  "overall_progress": 1.0,
+  "goal_sufficiently_answered": true,
+  "should_continue": false,
+  "should_stop": true,
+  "should_extend_budget": false,
+  "recommended_total_steps": 3,
+  "next_priority": "目标已完成，无需进一步操作。",
+  "summary": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的内部结构已成功分析并总结为结构化输出。所有计划步骤均已完成，且输出符合预期目标。文件结构确认包含基本 scRNA-seq 数据组成，但缺少 obsm 和 uns 数据。",
+  "run_should_pause": false,
+  "pause_reason": "",
+  "needs_followup_run": true,
+  "confidence": 0.95
+}

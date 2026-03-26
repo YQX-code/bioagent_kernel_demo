@@ -1,0 +1,41 @@
+{
+  "framing": "用户希望分析其提供的数据，但目前缺乏对文件内容和格式的明确了解。需要进一步确认文件有效性及其结构以指导后续分析。",
+  "candidates": [
+    {
+      "question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的内部结构是什么？",
+      "rationale": "该问题具有高分析价值，因为了解 .h5ad 文件的内部结构（如矩阵、观测值、嵌入等）是进行后续分析（如质量控制、聚类）的基础。",
+      "executable_now": true,
+      "required_capabilities": [
+        "probe_h5ad"
+      ],
+      "missing_capabilities": [],
+      "priority": "high"
+    },
+    {
+      "question": "参考上下文文件 context-path 的内容是什么？它是否包含与分析任务相关的有用信息？",
+      "rationale": "理解参考文件的内容有助于判断其是否能为当前分析任务提供上下文支持，例如注释或样本信息。",
+      "executable_now": true,
+      "required_capabilities": [
+        "read_text_file"
+      ],
+      "missing_capabilities": [],
+      "priority": "medium"
+    },
+    {
+      "question": "原始输入文件是否满足 scRNA-seq 分析的标准格式要求？是否需要进行预处理？",
+      "rationale": "该问题关注数据是否适合直接进行下游分析，例如质量控制或归一化。但需要先完成对文件结构的检查。",
+      "executable_now": false,
+      "required_capabilities": [
+        "h5ad_probe_skill",
+        "scrna_qc_skill"
+      ],
+      "missing_capabilities": [
+        "scrna_qc_skill"
+      ],
+      "priority": "medium"
+    }
+  ],
+  "recommended_question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的内部结构是什么？",
+  "recommended_reason": "这是最基础且当前可执行的问题，了解文件结构是后续所有分析步骤的前提。",
+  "confidence": 0.9
+}

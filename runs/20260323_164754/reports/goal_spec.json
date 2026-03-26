@@ -1,0 +1,10 @@
+{
+  "core_goal": "分析原始输入文件 HumanPBMC_raw_aligned.h5ad 的内部结构，包括矩阵、观测值、嵌入等关键组成部分，以验证其是否适合后续 scRNA-seq 分析。",
+  "success_definition": "成功读取并生成原始输入文件的结构化探针报告，明确描述其内部组成和潜在分析适用性。",
+  "constraints": [
+    "必须使用 probe_h5ad 工具进行文件结构探测。",
+    "不得假设文件内容符合 scRNA-seq 分析标准，需基于实际探测结果判断。",
+    "不得修改原始输入文件。"
+  ],
+  "confidence": 0.9
+}

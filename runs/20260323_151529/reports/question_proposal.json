@@ -1,0 +1,53 @@
+{
+  "framing": "用户希望分析一个数据文件，但上下文信息有限。需要通过探索性问题明确任务需求并推动分析。",
+  "candidates": [
+    {
+      "question": "HumanPBMC_raw_aligned.h5ad 文件的具体内容和结构是什么？",
+      "rationale": "了解该文件的内容和结构是后续分析的基础，且当前工具可以直接支持此操作。",
+      "executable_now": true,
+      "required_capabilities": [
+        "probe_h5ad"
+      ],
+      "missing_capabilities": [],
+      "priority": "high"
+    },
+    {
+      "question": "context_reference 文件是否包含与 HumanPBMC_raw_aligned.h5ad 相关的背景或参考信息？",
+      "rationale": "参考文件可能提供对主数据文件的解释或补充信息，有助于更全面地理解分析目标。",
+      "executable_now": true,
+      "required_capabilities": [
+        "read_text_file"
+      ],
+      "missing_capabilities": [],
+      "priority": "medium"
+    },
+    {
+      "question": "如何基于 HumanPBMC_raw_aligned.h5ad 数据进行生物学上有意义的分析（如细胞类型注释、差异表达分析等）？",
+      "rationale": "这是一个更具研究价值的问题，但需要更多背景信息或领域知识才能具体化。",
+      "executable_now": false,
+      "required_capabilities": [
+        "run_python_snippet"
+      ],
+      "missing_capabilities": [
+        "生物学背景知识",
+        "明确的分析目标"
+      ],
+      "priority": "medium"
+    },
+    {
+      "question": "当前环境是否具备完成复杂单细胞数据分析的能力（如 Scanpy 或 Seurat 工具链）？",
+      "rationale": "评估当前环境的能力可以为后续分析规划提供依据，但需要进一步验证工具链的完整性。",
+      "executable_now": false,
+      "required_capabilities": [
+        "run_python_snippet"
+      ],
+      "missing_capabilities": [
+        "工具链验证流程"
+      ],
+      "priority": "low"
+    }
+  ],
+  "recommended_question": "HumanPBMC_raw_aligned.h5ad 文件的具体内容和结构是什么？",
+  "recommended_reason": "这是当前最可执行且高优先级的问题，能够为后续分析奠定基础，并帮助明确下一步的研究方向。",
+  "confidence": 0.85
+}

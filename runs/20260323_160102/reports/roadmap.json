@@ -1,0 +1,22 @@
+{
+  "core_question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容是什么？",
+  "complexity": "medium",
+  "estimated_total_steps": 5,
+  "minimum_viable_steps": 3,
+  "planned_steps": [
+    "使用 stat_path 验证原始输入文件路径是否存在且为文件。",
+    "通过 probe_h5ad 工具读取原始输入文件并生成结构化探查报告。",
+    "解析 probe_h5ad 输出，提取 n_obs、n_vars、obs、obsm、uns 等关键字段信息。",
+    "使用 write_note_artifact 将探查结果写入 h5ad_probe_summary.md，生成可读性总结。",
+    "验证输出是否符合 h5ad_probe_skill 的 post_check 要求，确保无虚构内容。"
+  ],
+  "stop_conditions": [
+    "成功生成结构化探查报告和可读性总结文件，并通过内容验证。",
+    "若路径验证失败或文件无法读取，终止流程并提示用户检查输入路径有效性。"
+  ],
+  "fallback_options": [
+    "如果原始文件不可读，尝试使用 read_text_file 检查其是否为文本格式误标。",
+    "若探查失败，可尝试使用 list_directory 检查文件所在目录是否有其他可用文件。"
+  ],
+  "confidence": 0.9
+}

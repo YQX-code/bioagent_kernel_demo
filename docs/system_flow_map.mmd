@@ -1,0 +1,127 @@
+flowchart TD
+    subgraph L1["第1层：输入层 / User & Input Layer"]
+        A[用户目标 + 输入路径 + 背景路径<br/>User Goal + Input Path + Context Path]
+    end
+
+    subgraph L2["第2层：Runtime / Harness 层"]
+        B[初始化 Run<br/>Run Initialization]
+        B2[注册 Scope 项<br/>Register Scope Items]
+        B3[运行总结 + 报告 + 状态<br/>Run Summary + Reports + State]
+    end
+
+    subgraph L3["第3层：Tool 层"]
+        T0[加载 Tools<br/>Load Tools]
+        T1[工具执行<br/>Tool Execution]
+        T2[工具结果<br/>Tool Result]
+    end
+
+    subgraph L4["第4层：Skill 层"]
+        S0[加载 Skills<br/>Load Skills]
+        S1[全局 Skill 视图<br/>Global Skill View]
+        S2[任务候选 Skills<br/>Task Candidate Skills]
+        S3[步骤已选 Skills<br/>Step Selected Skills]
+    end
+
+    subgraph L5["第5层：Task 层"]
+        K1[构建任务板<br/>Task Board Builder]
+        K2[任务板 + 候选 Skills<br/>Task Board + Candidate Skills]
+        K3[当前激活任务<br/>Active Task]
+    end
+
+    subgraph L6["第6层：Step 层"]
+        P1[上下文总结<br/>Context Summarizer]
+        P2[问题提出器<br/>Question Proposer]
+        P3[候选问题与推荐问题<br/>Question Proposal]
+        P4[目标细化<br/>Goal Refiner]
+        P5[目标规格 Goal Spec]
+        P6[路线图规划<br/>Roadmap Planner]
+        P7[路线图 Roadmap]
+        P8[路线图审查<br/>Roadmap Reviewer]
+        P9[步骤规划<br/>Step Planner]
+        P10[步骤计划 + 已选 Skills<br/>Step Plan + Selected Skills]
+        P11[步骤解释<br/>Step Interpreter]
+        P12[步骤审查<br/>Step Reviewer]
+        P13[进度评估<br/>Progress Assessor]
+        P14{继续 / 暂停 / 修订 / 扩步<br/>Continue / Pause / Revise / Extend}
+    end
+
+    subgraph L7["第7层：Scope / Artifact 层"]
+        A1[artifacts/step_x/*]
+        A2[scope items<br/>original / reference / working / derived]
+    end
+
+    subgraph L8["第8层：Context / Memory 层"]
+        H1[message_history]
+        H2[transcripts/*.jsonl]
+        H3[compact 摘要<br/>compact summaries]
+        H4[回查到的 transcript 片段<br/>retrieved transcript snippets]
+    end
+
+    subgraph OX["输出产物 / Outputs"]
+        O1[reports/*.json]
+        O2[reports/run_summary.md]
+        O3[state/kernel_state.json]
+        O5[logs/llm_trace.json]
+        O6[logs/progress.log]
+    end
+
+    A --> B
+    B --> B2
+    B --> T0
+    B --> S0
+    B2 --> A2
+
+    B2 --> P1
+    S0 --> S1
+    P1 --> P2
+    S1 --> P2
+    P2 --> P3
+    P3 --> P4
+    S1 --> P4
+    P4 --> P5
+    P5 --> P6
+    S1 --> P6
+    P6 --> P7
+    P7 --> P8
+    P8 --> K1
+    S0 --> K1
+    K1 --> K2
+    K2 --> K3
+    K2 --> S2
+    K3 --> P9
+    T0 --> P9
+    S2 --> P9
+    P9 --> P10
+    P10 --> S3
+    P10 --> T1
+    T1 --> T2
+    T2 --> P11
+    T2 --> P12
+    S3 --> P11
+    S3 --> P12
+    P11 --> P13
+    P12 --> P13
+    S3 --> P13
+    P13 --> P14
+    P14 -->|继续 Continue| K3
+    P14 -->|修订 Revise| P6
+    P14 -->|暂停或完成 Pause / Complete| B3
+
+    T1 --> A1
+    B3 --> O1
+    B3 --> O2
+    B3 --> O3
+    B3 --> O5
+    B3 --> O6
+
+    H1 --> P1
+    H1 --> P2
+    H1 --> P4
+    H1 --> P6
+    H1 --> P9
+    H1 --> P11
+    H1 --> P12
+    H1 --> P13
+    H2 --> H4
+    H3 --> H1
+    H4 --> H1

@@ -1,0 +1,20 @@
+{
+  "core_question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容是什么？",
+  "complexity": "simple",
+  "estimated_total_steps": 3,
+  "minimum_viable_steps": 2,
+  "planned_steps": [
+    "使用 stat_path 检查路径 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 是否存在且为文件。",
+    "调用 probe_h5ad 工具读取 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 文件并生成探查报告。",
+    "将生成的探查报告整理成清晰的结构化输出，便于后续任务使用。"
+  ],
+  "stop_conditions": [
+    "stat_path 检查失败，路径不存在或不是文件。",
+    "probe_h5ad 执行失败，无法生成探查报告。"
+  ],
+  "fallback_options": [
+    "请求用户提供正确的文件路径。",
+    "检查环境配置，确保 probe_h5ad 工具可用。"
+  ],
+  "confidence": 0.9
+}

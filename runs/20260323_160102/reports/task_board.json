@@ -1,0 +1,70 @@
+{
+  "core_question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容是什么？",
+  "tasks": [
+    {
+      "task_id": "task_0001",
+      "title": "使用 stat_path 验证原始输入文件路径是否存在且为文件。",
+      "status": "done",
+      "description": "使用 stat_path 验证原始输入文件路径是否存在且为文件。",
+      "depends_on": [],
+      "expected_outputs": [],
+      "notes": [
+        "step_goal=验证原始输入文件路径是否存在且为文件，确保后续步骤可以安全执行。; tool=stat_path; skills=; review=pass"
+      ]
+    },
+    {
+      "task_id": "task_0002",
+      "title": "通过 probe_h5ad 工具读取原始输入文件并生成结构化探查报告。",
+      "status": "done",
+      "description": "通过 probe_h5ad 工具读取原始输入文件并生成结构化探查报告。",
+      "depends_on": [
+        "task_0001"
+      ],
+      "expected_outputs": [],
+      "notes": [
+        "step_goal=使用 probe_h5ad 工具读取原始输入文件并生成结构化探查报告。; tool=probe_h5ad; skills=h5ad_probe_skill; review=pass"
+      ]
+    },
+    {
+      "task_id": "task_0003",
+      "title": "解析 probe_h5ad 输出，提取 n_obs、n_vars、obs、obsm、uns 等关键字段信息。",
+      "status": "done",
+      "description": "解析 probe_h5ad 输出，提取 n_obs、n_vars、obs、obsm、uns 等关键字段信息。",
+      "depends_on": [
+        "task_0002"
+      ],
+      "expected_outputs": [],
+      "notes": [
+        "step_goal=解析 probe_h5ad 输出，提取 n_obs、n_vars、obs、obsm、uns 等关键字段信息。; tool=read_text_file; skills=h5ad_probe_skill; review=pass"
+      ]
+    },
+    {
+      "task_id": "task_0004",
+      "title": "使用 write_note_artifact 将探查结果写入 h5ad_probe_summary.md，生成可读性总结。",
+      "status": "done",
+      "description": "使用 write_note_artifact 将探查结果写入 h5ad_probe_summary.md，生成可读性总结。",
+      "depends_on": [
+        "task_0003"
+      ],
+      "expected_outputs": [],
+      "notes": [
+        "step_goal=使用 write_note_artifact 将探查结果写入 h5ad_probe_summary.md，生成可读性总结。; tool=write_note_artifact; skills=h5ad_probe_skill; review=pass"
+      ]
+    },
+    {
+      "task_id": "task_0005",
+      "title": "验证输出是否符合 h5ad_probe_skill 的 post_check 要求，确保无虚构内容。",
+      "status": "done",
+      "description": "验证输出是否符合 h5ad_probe_skill 的 post_check 要求，确保无虚构内容。",
+      "depends_on": [
+        "task_0004"
+      ],
+      "expected_outputs": [],
+      "notes": [
+        "step_goal=验证输出是否符合 h5ad_probe_skill 的 post_check 要求，确保无虚构内容。; tool=read_text_file; skills=h5ad_probe_skill; review=pass"
+      ]
+    }
+  ],
+  "selection_rationale": "Derived from roadmap.planned_steps",
+  "confidence": 0.9
+}

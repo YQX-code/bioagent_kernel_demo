@@ -1,0 +1,24 @@
+{
+  "step_goal": "验证路径 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 是否存在且为文件。",
+  "rationale": "当前任务需要确认输入文件路径的有效性，这是后续 probe_h5ad 操作的前提条件。stat_path 工具能够检查路径是否存在以及其类型是否为文件。",
+  "tool_calls": [
+    {
+      "tool_name": "stat_path",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    }
+  ],
+  "selected_skill_ids": [],
+  "expected_outputs": [
+    "路径 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 的存在性和类型信息"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0001"
+  ],
+  "confidence": 0.95,
+  "tool_name": "stat_path",
+  "tool_input": {
+    "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+  }
+}

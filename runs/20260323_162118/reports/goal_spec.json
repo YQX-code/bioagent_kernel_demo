@@ -1,0 +1,10 @@
+{
+  "core_goal": "使用 h5ad_probe_skill 检查原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容，生成可信的摘要信息以支持后续分析。",
+  "success_definition": "成功完成对 .h5ad 文件的结构探测，输出包括 n_obs、n_vars 和关键 obs 字段的可读性总结，并生成结构化 probe 报告。",
+  "constraints": [
+    "必须仅使用只读工具探测文件，不得修改原始数据。",
+    "不能假设原始文件包含特定字段或数据内容。",
+    "如果探测失败或文件格式异常，应明确报告错误原因，而不是继续执行后续步骤。"
+  ],
+  "confidence": 0.95
+}

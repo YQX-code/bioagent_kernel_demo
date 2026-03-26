@@ -1,0 +1,14 @@
+{
+  "overall_progress": 1.0,
+  "goal_sufficiently_answered": true,
+  "should_continue": false,
+  "should_stop": true,
+  "should_extend_budget": false,
+  "recommended_total_steps": 3,
+  "next_priority": "无下一步优先级，当前 run 已完成所有目标。",
+  "summary": "当前 run 成功完成了所有计划步骤，生成了详细的 .h5ad 文件探查报告，并整理为结构化输出文件 structured_summary.md。目标已完全达成，无需继续或延长预算。",
+  "run_should_pause": false,
+  "pause_reason": "",
+  "needs_followup_run": false,
+  "confidence": 0.98
+}

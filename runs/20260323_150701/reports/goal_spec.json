@@ -1,0 +1,10 @@
+{
+  "core_goal": "分析原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容，为后续数据分析奠定基础。",
+  "success_definition": "生成一份详细的 .h5ad 文件探查报告，包括矩阵、位置信息、观测数据（obs）、观测矩阵（obsm）和非结构化数据（uns）的描述。",
+  "constraints": [
+    "仅使用当前环境中的 probe_h5ad 工具。",
+    "不依赖额外的生物学背景知识或参考材料。",
+    "确保输出结果清晰且结构化，便于后续任务使用。"
+  ],
+  "confidence": 0.9
+}

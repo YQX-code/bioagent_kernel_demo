@@ -1,0 +1,44 @@
+{
+  "core_question": "HumanPBMC_raw_aligned.h5ad 文件的具体内容和结构是什么？",
+  "tasks": [
+    {
+      "task_id": "task_0001",
+      "title": "使用 stat_path 检查 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 是否存在且为文件。",
+      "status": "done",
+      "description": "使用 stat_path 检查 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 是否存在且为文件。",
+      "depends_on": [],
+      "expected_outputs": [],
+      "notes": [
+        "step_goal=验证 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 文件的存在性和类型。; tool=stat_path; review=pass"
+      ]
+    },
+    {
+      "task_id": "task_0002",
+      "title": "使用 probe_h5ad 工具分析 HumanPBMC_raw_aligned.h5ad 文件，生成包含矩阵、观测数据（obs）、变量数据（var）、嵌套数据（obsm/varm）以及非结构化元数据（uns）的详细报告。",
+      "status": "done",
+      "description": "使用 probe_h5ad 工具分析 HumanPBMC_raw_aligned.h5ad 文件，生成包含矩阵、观测数据（obs）、变量数据（var）、嵌套数据（obsm/varm）以及非结构化元数据（uns）的详细报告。",
+      "depends_on": [
+        "task_0001"
+      ],
+      "expected_outputs": [],
+      "notes": [
+        "step_goal=使用 probe_h5ad 工具分析 HumanPBMC_raw_aligned.h5ad 文件，生成包含矩阵、观测数据（obs）、变量数据（var）、嵌套数据（obsm/varm）以及非结构化元数据（uns）的详细报告。; tool=probe_h5ad; review=pass"
+      ]
+    },
+    {
+      "task_id": "task_0003",
+      "title": "将分析结果整理成一份清晰的 Markdown 文档，存储为 artifact。",
+      "status": "done",
+      "description": "将分析结果整理成一份清晰的 Markdown 文档，存储为 artifact。",
+      "depends_on": [
+        "task_0002"
+      ],
+      "expected_outputs": [],
+      "notes": [
+        "step_goal=将 probe_h5ad 生成的分析结果整理成一份清晰的 Markdown 文档，存储为 artifact。; tool=read_text_file -> write_note_artifact; review=pass"
+      ]
+    }
+  ],
+  "selection_rationale": "Derived from roadmap.planned_steps",
+  "confidence": 0.85
+}

@@ -1,0 +1,47 @@
+{
+  "step_goal": "将探针结果总结为结构化输出，用于后续分析步骤的依据。",
+  "rationale": "当前任务要求将探针结果总结为结构化输出，以便为后续分析提供明确的数据基础。由于探针报告和提取信息已成功生成，下一步应基于这些信息生成最终总结。优先使用 read_text_file 工具读取 h5ad_extracted_details.md 文件内容，并使用 write_note_artifact 生成最终报告。",
+  "tool_calls": [
+    {
+      "tool_name": "read_text_file",
+      "tool_input": {
+        "path": "/home/yangqx/LLM/bioagent_kernel_v0.4/runs/20260323_164754/artifacts/step_2/h5ad_extracted_details.md"
+      }
+    },
+    {
+      "tool_name": "write_note_artifact",
+      "tool_input": {
+        "title": "Final H5AD Structure Summary",
+        "content": "Final summary of the H5AD file structure, including matrix dimensions, obs fields, and absence of obsm/uns data.",
+        "filename": "h5ad_final_summary.md"
+      }
+    }
+  ],
+  "selected_skill_ids": [],
+  "expected_outputs": [
+    "h5ad_final_summary.md"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0008"
+  ],
+  "confidence": 0.9,
+  "tool_name": "read_text_file -> write_note_artifact",
+  "tool_input": {
+    "tool_calls": [
+      {
+        "tool_name": "read_text_file",
+        "tool_input": {
+          "path": "/home/yangqx/LLM/bioagent_kernel_v0.4/runs/20260323_164754/artifacts/step_2/h5ad_extracted_details.md"
+        }
+      },
+      {
+        "tool_name": "write_note_artifact",
+        "tool_input": {
+          "title": "Final H5AD Structure Summary",
+          "content": "Final summary of the H5AD file structure, including matrix dimensions, obs fields, and absence of obsm/uns data.",
+          "filename": "h5ad_final_summary.md"
+        }
+      }
+    ]
+  }
+}

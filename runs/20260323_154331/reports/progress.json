@@ -1,0 +1,14 @@
+{
+  "overall_progress": 1.0,
+  "goal_sufficiently_answered": true,
+  "should_continue": false,
+  "should_stop": true,
+  "should_extend_budget": false,
+  "recommended_total_steps": 3,
+  "next_priority": "无下一步，目标已完成。",
+  "summary": "所有计划步骤均已成功完成，目标已充分实现。生成的 h5ad_probe.json 和 h5ad_probe_summary.md 文件符合 success_definition 的要求，且内容基于实际数据。无需进一步执行或预算扩展。",
+  "run_should_pause": false,
+  "pause_reason": "",
+  "needs_followup_run": false,
+  "confidence": 0.95
+}

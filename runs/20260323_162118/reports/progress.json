@@ -1,0 +1,14 @@
+{
+  "overall_progress": 1.0,
+  "goal_sufficiently_answered": true,
+  "should_continue": false,
+  "should_stop": true,
+  "should_extend_budget": false,
+  "recommended_total_steps": 5,
+  "next_priority": "任务已完成，无需进一步操作。",
+  "summary": "h5ad_probe_skill 已完整执行，成功探测了 HumanPBMC_raw_aligned.h5ad 文件的结构并生成了结构化摘要报告，所有步骤均通过验证且符合预期。",
+  "run_should_pause": false,
+  "pause_reason": "",
+  "needs_followup_run": false,
+  "confidence": 0.95
+}

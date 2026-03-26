@@ -1,0 +1,28 @@
+{
+  "step_goal": "验证输出是否符合 h5ad_probe_skill 的 post_check 要求，确保无虚构内容。",
+  "rationale": "当前任务 task_0005 要求验证 h5ad_probe_summary.md 是否符合 h5ad_probe_skill 的 post_check 条件。由于 write_note_artifact 已成功生成总结文件，下一步应使用 read_text_file 工具读取该文件内容，并与 probe_h5ad 的输出进行比对，以确保总结内容未虚构且与探查结果一致。",
+  "tool_calls": [
+    {
+      "tool_name": "read_text_file",
+      "tool_input": {
+        "path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_160102/artifacts/step_4/h5ad_probe_summary.md",
+        "max_chars": 10000
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "成功读取 h5ad_probe_summary.md 文件内容，并验证其与 probe_h5ad 输出的一致性。"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0007"
+  ],
+  "confidence": 0.95,
+  "tool_name": "read_text_file",
+  "tool_input": {
+    "path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_160102/artifacts/step_4/h5ad_probe_summary.md",
+    "max_chars": 10000
+  }
+}

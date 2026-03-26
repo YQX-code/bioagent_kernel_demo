@@ -1,0 +1,20 @@
+{
+  "core_question": "HumanPBMC_raw_aligned.h5ad 文件的具体内容和结构是什么？",
+  "complexity": "simple",
+  "estimated_total_steps": 3,
+  "minimum_viable_steps": 2,
+  "planned_steps": [
+    "使用 stat_path 检查 /home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad 是否存在且为文件。",
+    "使用 probe_h5ad 工具分析 HumanPBMC_raw_aligned.h5ad 文件，生成包含矩阵、观测数据（obs）、变量数据（var）、嵌套数据（obsm/varm）以及非结构化元数据（uns）的详细报告。",
+    "将分析结果整理成一份清晰的 Markdown 文档，存储为 artifact。"
+  ],
+  "stop_conditions": [
+    "stat_path 检查失败，目标文件不存在或路径无效。",
+    "probe_h5ad 执行失败，无法生成报告。"
+  ],
+  "fallback_options": [
+    "请求用户提供正确的文件路径。",
+    "尝试读取参考文件 context_reference，寻找可能的补充信息。"
+  ],
+  "confidence": 0.85
+}

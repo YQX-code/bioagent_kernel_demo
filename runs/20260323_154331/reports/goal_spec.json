@@ -1,0 +1,11 @@
+{
+  "core_goal": "验证原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构并生成初步的数据摘要。",
+  "success_definition": "成功验证文件路径存在且为有效 .h5ad 文件，生成包含 n_obs、n_vars 和关键 obs 字段的结构化摘要，并输出 h5ad_probe.json 和 h5ad_probe_summary.md 文件。",
+  "constraints": [
+    "确保使用 stat_path 验证路径有效性。",
+    "通过 probe_h5ad 工具提取 AnnData 对象的基本结构信息。",
+    "生成的摘要需基于实际数据内容，不得包含虚构字段。",
+    "输出文件需符合 h5ad_probe_skill 的预期格式。"
+  ],
+  "confidence": 0.9
+}

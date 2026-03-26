@@ -1,0 +1,20 @@
+{
+  "core_question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的内部结构是什么？",
+  "complexity": "simple",
+  "estimated_total_steps": 3,
+  "minimum_viable_steps": 2,
+  "planned_steps": [
+    "使用 probe_h5ad 工具读取原始输入文件并生成结构化探针报告。",
+    "分析探针报告，提取矩阵、观测值（obs）、嵌入（obsm）和未结构化（uns）信息。",
+    "将探针结果总结为结构化输出，用于后续分析步骤的依据。"
+  ],
+  "stop_conditions": [
+    "成功生成并验证原始输入文件的结构化探针报告。",
+    "探测失败或文件内容无法解析为有效的 AnnData .h5ad 格式。"
+  ],
+  "fallback_options": [
+    "如果探测失败，使用 stat_path 工具确认文件路径有效性。",
+    "若路径有效但文件损坏，提示用户重新提供输入文件。"
+  ],
+  "confidence": 0.9
+}

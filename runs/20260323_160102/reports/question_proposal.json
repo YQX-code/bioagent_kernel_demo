@@ -1,0 +1,42 @@
+{
+  "framing": "用户希望分析提供的数据，但缺乏明确的目标和背景信息。两个文件路径已知，但其内容和用途尚不明确，需要进一步调查。",
+  "candidates": [
+    {
+      "question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容是什么？",
+      "rationale": "该问题旨在了解用户提供的核心数据文件的结构，为后续分析奠定基础。",
+      "executable_now": true,
+      "required_capabilities": [
+        "h5ad_probe_skill"
+      ],
+      "missing_capabilities": [],
+      "priority": "high"
+    },
+    {
+      "question": "参考上下文文件 context-path 的内容和格式是什么？",
+      "rationale": "理解参考上下文文件的作用和内容有助于判断其是否包含对分析任务有用的信息或配置。",
+      "executable_now": true,
+      "required_capabilities": [
+        "read_text_file"
+      ],
+      "missing_capabilities": [],
+      "priority": "medium"
+    },
+    {
+      "question": "如何结合原始数据和参考上下文进行进一步分析？",
+      "rationale": "该问题具有较高的研究价值，可能揭示数据之间的关联性并指导分析方向。",
+      "executable_now": false,
+      "required_capabilities": [
+        "h5ad_probe_skill",
+        "read_text_file",
+        "run_python_snippet"
+      ],
+      "missing_capabilities": [
+        "run_python_snippet"
+      ],
+      "priority": "low"
+    }
+  ],
+  "recommended_question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容是什么？",
+  "recommended_reason": "此问题直接针对用户提供的核心数据文件，是后续分析的基础。当前具备执行能力，优先级高。",
+  "confidence": 0.8
+}

@@ -1,0 +1,2 @@
+{"probe_path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_160102/artifacts/step_2/h5ad_probe.json", "summary_path": "/home/yangqx/LLM/bioagent_kernel_v0.3/runs/20260323_160102/artifacts/step_2/h5ad_probe_summary.md", "n_obs": 15476, "n_vars": 19264}
+

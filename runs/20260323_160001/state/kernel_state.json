@@ -1,0 +1,138 @@
+{
+  "run_id": "20260323_160001",
+  "user_goal": "我现在有一个数据，请帮完成分析",
+  "context_path": "/home/yangqx/LLM/qianwen_research_v0.1/context-path",
+  "initial_input_path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad",
+  "context_summary": {},
+  "question_proposal": {},
+  "question_proposal_history": [],
+  "available_skills": [
+    {
+      "skill_id": "h5ad_probe_skill",
+      "title": "H5AD Probe",
+      "description": "Inspect a local .h5ad file, verify its basic structure, and produce a grounded summary for downstream planning.",
+      "applicability": [
+        "Use when the input is an AnnData .h5ad file and the run needs a trustworthy starting point.",
+        "Use early in a workflow before QC, normalization, clustering, or annotation."
+      ],
+      "not_for": [
+        "Not for raw FASTQ/BAM inputs.",
+        "Not for completing downstream biological interpretation by itself."
+      ],
+      "workflow_overview": [
+        "Validate that the path exists and is a file.",
+        "Probe the AnnData object with probe_h5ad.",
+        "Write a grounded human-readable summary for later tasks."
+      ],
+      "required_tools": [
+        "stat_path",
+        "probe_h5ad",
+        "read_text_file",
+        "write_note_artifact"
+      ],
+      "expected_outputs": [
+        "h5ad_probe.json",
+        "h5ad_probe_summary.md",
+        "grounded structure summary markdown"
+      ],
+      "post_check": [
+        "The reported n_obs/n_vars and key obs fields should match the probe artifact.",
+        "No fabricated obsm/uns/raw/layers content should appear in the summary."
+      ],
+      "fallbacks": [
+        "If the file is missing, stop and report the missing input path.",
+        "If the probe succeeds but structure is incomplete, keep the summary narrow and defer downstream analysis."
+      ],
+      "skill_path": "/home/yangqx/LLM/bioagent_kernel_v0.3/skills/h5ad_probe_skill/SKILL.md",
+      "metadata": {
+        "domain": "single_cell",
+        "maturity": "bootstrap",
+        "skill_dir": "/home/yangqx/LLM/bioagent_kernel_v0.3/skills/h5ad_probe_skill"
+      }
+    },
+    {
+      "skill_id": "scrna_qc_skill",
+      "title": "scRNA QC",
+      "description": "Run an initial single-cell RNA-seq quality control workflow after the dataset structure has been verified.",
+      "applicability": [
+        "Use after a successful h5ad probe or equivalent structure validation.",
+        "Use when the goal is to assess counts, genes, mitochondrial burden, and basic filtering readiness."
+      ],
+      "not_for": [
+        "Not before validating the input file format and key fields.",
+        "Not as a substitute for downstream normalization, clustering, or annotation."
+      ],
+      "workflow_overview": [
+        "Confirm the AnnData object is structurally ready for QC.",
+        "Run Python-based QC metrics and create derived QC artifacts.",
+        "Summarize thresholds, retained cells, and obvious caveats."
+      ],
+      "required_tools": [
+        "probe_h5ad",
+        "run_python_snippet",
+        "read_text_file",
+        "write_note_artifact"
+      ],
+      "expected_outputs": [
+        "qc_summary.json or qc_report.json",
+        "qc_filtered.h5ad or qc_annotated.h5ad",
+        "qc plots",
+        "grounded QC report"
+      ],
+      "post_check": [
+        "The report should reference actual QC outputs rather than template values.",
+        "If filtering is applied, pre/post cell counts should be explicit."
+      ],
+      "fallbacks": [
+        "If QC code fails, retry within the same logical step before advancing.",
+        "If mitochondrial gene annotation is missing, state that limitation and continue with the rest of the QC facts."
+      ],
+      "skill_path": "/home/yangqx/LLM/bioagent_kernel_v0.3/skills/scrna_qc_skill/SKILL.md",
+      "metadata": {
+        "domain": "single_cell",
+        "maturity": "bootstrap",
+        "skill_dir": "/home/yangqx/LLM/bioagent_kernel_v0.3/skills/scrna_qc_skill"
+      }
+    }
+  ],
+  "goal_spec": {},
+  "roadmap": {},
+  "roadmap_history": [],
+  "task_board": {},
+  "task_board_history": [],
+  "budget": {},
+  "scope_items": [
+    {
+      "item_id": "scope_0001",
+      "scope": "original",
+      "label": "original_input",
+      "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad",
+      "description": "Original immutable input path",
+      "metadata": {
+        "path_kind": "file"
+      }
+    },
+    {
+      "item_id": "scope_0002",
+      "scope": "reference",
+      "label": "context_reference",
+      "path": "/home/yangqx/LLM/qianwen_research_v0.1/context-path",
+      "description": "Reference context file",
+      "metadata": {
+        "path_kind": "file"
+      }
+    }
+  ],
+  "current_step": 0,
+  "step_records": [],
+  "latest_review": {},
+  "latest_progress": {},
+  "final_decision": "",
+  "final_summary": "",
+  "message_history": [],
+  "transcript_paths": [],
+  "context_compactions": [],
+  "llm_trace": [],
+  "created_at": 1774252801.6949592,
+  "updated_at": 1774252801.6952612
+}

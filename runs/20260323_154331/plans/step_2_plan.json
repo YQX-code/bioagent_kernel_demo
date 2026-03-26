@@ -1,0 +1,27 @@
+{
+  "step_goal": "调用 probe_h5ad 工具读取 .h5ad 文件，提取其基本结构信息（n_obs、n_vars 和关键 obs 字段）。",
+  "rationale": "当前任务需要从已验证的输入文件中提取 AnnData 对象的基本结构信息，这是生成初步数据摘要的前提条件。probe_h5ad 工具能够完成这一目标。",
+  "tool_calls": [
+    {
+      "tool_name": "probe_h5ad",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "h5ad_probe.json",
+    "h5ad_probe_summary.md"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0001"
+  ],
+  "confidence": 0.95,
+  "tool_name": "probe_h5ad",
+  "tool_input": {
+    "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+  }
+}

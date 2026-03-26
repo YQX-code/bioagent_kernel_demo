@@ -1,0 +1,26 @@
+{
+  "step_goal": "使用 probe_h5ad 工具读取 HumanPBMC_raw_aligned.h5ad 文件，生成结构化探测报告。",
+  "rationale": "当前任务是基于已验证的文件路径，使用 probe_h5ad 工具读取 .h5ad 文件内容，生成结构化探测报告，以进一步分析其内部结构。",
+  "tool_calls": [
+    {
+      "tool_name": "probe_h5ad",
+      "tool_input": {
+        "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+      }
+    }
+  ],
+  "selected_skill_ids": [
+    "h5ad_probe_skill"
+  ],
+  "expected_outputs": [
+    "h5ad_probe.json"
+  ],
+  "uses_scope_item_ids": [
+    "scope_0001"
+  ],
+  "confidence": 0.95,
+  "tool_name": "probe_h5ad",
+  "tool_input": {
+    "path": "/home/yangqx/user_guide/scFoundation/data/HumanPBMC_raw_aligned.h5ad"
+  }
+}

@@ -1,0 +1,69 @@
+flowchart TD
+    A["用户目标、输入路径、背景路径"] --> B["初始化 Run"]
+    B --> C["注册 Scope 项"]
+    B --> D["加载 Tools"]
+    B --> E["加载 Skills"]
+    C --> F["上下文总结"]
+    E --> G["全局 Skill 视图"]
+    F --> H["问题提出器"]
+    G --> H
+    H --> I["候选问题与推荐问题"]
+    I --> J["目标细化"]
+    G --> J
+    J --> K["目标规格"]
+    K --> L["路线图规划"]
+    G --> L
+    L --> M["路线图"]
+    M --> N["路线图审查"]
+    N --> O["构建任务板"]
+    E --> O
+    O --> P["任务板与候选 Skills"]
+    P --> Q["当前激活任务"]
+    Q --> R["步骤规划"]
+    D --> R
+    R --> S["步骤计划与已选 Skills"]
+    S --> T["工具执行"]
+    T --> U["工具结果"]
+    U --> V["步骤解释"]
+    U --> W["步骤审查"]
+    V --> X["进度评估"]
+    W --> X
+    X --> Y{"继续、暂停、修订、扩步"}
+    Y -->|继续| Q
+    Y -->|修订| L
+    Y -->|暂停或完成| Z["运行总结、报告、状态"]
+
+    subgraph MEMORY["记忆与上下文"]
+        H1["message_history"]
+        H2["transcripts jsonl"]
+        H3["compact 摘要"]
+        H4["回查 transcript 片段"]
+    end
+
+    H1 --> F
+    H1 --> H
+    H1 --> J
+    H1 --> L
+    H1 --> R
+    H1 --> V
+    H1 --> W
+    H1 --> X
+    H2 --> H4
+    H3 --> H1
+    H4 --> H1
+
+    subgraph OUTPUTS["输出产物"]
+        O1["reports json"]
+        O2["run_summary.md"]
+        O3["kernel_state.json"]
+        O4["artifacts step_x"]
+        O5["llm_trace.json"]
+        O6["progress.log"]
+    end
+
+    Z --> O1
+    Z --> O2
+    Z --> O3
+    T --> O4
+    Z --> O5
+    Z --> O6

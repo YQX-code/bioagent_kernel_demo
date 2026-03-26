@@ -1,0 +1,50 @@
+{
+  "framing": "用户希望分析其提供的数据文件，但目前缺乏足够的背景信息。为了有效推进分析，需要先了解文件内容及其用途。",
+  "candidates": [
+    {
+      "question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容是什么？",
+      "rationale": "该文件是用户提供的主要数据源，了解其结构和内容是后续分析的基础。",
+      "executable_now": true,
+      "required_capabilities": [
+        "h5ad_probe_skill"
+      ],
+      "missing_capabilities": [],
+      "priority": "high"
+    },
+    {
+      "question": "参考上下文文件 context-path 的内容是什么？它是否包含与原始数据相关的元数据或注释？",
+      "rationale": "该文件可能包含支持原始数据解释的上下文信息，了解其内容有助于判断是否可用于后续分析。",
+      "executable_now": true,
+      "required_capabilities": [
+        "read_text_file"
+      ],
+      "missing_capabilities": [],
+      "priority": "medium"
+    },
+    {
+      "question": "是否可以对 HumanPBMC_raw_aligned.h5ad 进行初步的单细胞 RNA-seq 质量控制（QC）分析？",
+      "rationale": "如果结构检查成功，下一步可以进行 QC 以评估数据质量并准备后续处理。",
+      "executable_now": false,
+      "required_capabilities": [
+        "scrna_qc_skill"
+      ],
+      "missing_capabilities": [
+        "h5ad_probe_skill 成功执行后生成的结构信息"
+      ],
+      "priority": "medium"
+    },
+    {
+      "question": "用户是否有特定的分析目标或假设，例如细胞类型鉴定、差异表达分析或轨迹推断？",
+      "rationale": "了解用户的分析意图有助于选择合适的分析流程并解释结果。",
+      "executable_now": false,
+      "required_capabilities": [],
+      "missing_capabilities": [
+        "用户输入的分析目标"
+      ],
+      "priority": "low"
+    }
+  ],
+  "recommended_question": "原始输入文件 HumanPBMC_raw_aligned.h5ad 的结构和内容是什么？",
+  "recommended_reason": "该问题是所有后续分析的基础，且当前具备执行能力。通过了解其结构，可以判断是否适合进一步分析，并为选择合适的工作流提供依据。",
+  "confidence": 0.95
+}
